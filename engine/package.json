@@ -1,0 +1,11 @@
+{
+  "name": "@synverter/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared code translation engine for Synverter",
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.js"
+  }
+}

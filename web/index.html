@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synverter — Code Translator</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #090b10;
+  --panel: #11151e;
+  --panel2: #171c27;
+  --border: #252c3a;
+  --text: #edf0f7;
+  --muted: #8791a5;
+  --accent: #9b8cff;
+  --green: #63dfad;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, sans-serif;
+}
+
+header {
+  height: 76px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.logo span { color: var(--accent); }
+
+.header-right {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+main {
+  max-width: 1250px;
+  margin: auto;
+  padding: 65px 28px 50px;
+}
+
+.hero { text-align: center; margin-bottom: 45px; }
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: clamp(36px, 5vw, 58px);
+  letter-spacing: -2.5px;
+  margin: 17px 0 12px;
+}
+
+h1 span {
+  background: linear-gradient(100deg, #a99aff, #70d9ed);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.translator {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 22px;
+  box-shadow: 0 20px 80px #0005;
+}
+
+.language-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.language-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.language-group label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+select {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.arrow { color: var(--accent); font-size: 20px; }
+
+.editors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.editor-panel {
+  min-width: 0;
+  background: #0b0e15;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  overflow: hidden;
+}
+
+.editor-heading {
+  padding: 13px 16px;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.editor-heading strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+textarea, pre {
+  display: block;
+  width: 100%;
+  height: 330px;
+  margin: 0;
+  padding: 18px;
+  border: 0;
+  outline: none;
+  resize: vertical;
+  background: transparent;
+  color: #d9e0f1;
+  font-family: "DM Mono", monospace;
+  font-size: 13px;
+  line-height: 1.75;
+  tab-size: 4;
+  white-space: pre;
+  overflow: auto;
+}
+
+pre { color: var(--green); }
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  gap: 12px;
+}
+
+.secondary {
+  background: var(--panel2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 11px 15px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+}
+
+.primary {
+  border: 0;
+  border-radius: 8px;
+  padding: 13px 25px;
+  color: #090b10;
+  background: linear-gradient(100deg, #a99aff, #75d9e9);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .2s, opacity .2s;
+}
+
+.primary:hover { transform: translateY(-2px); }
+.primary:disabled { opacity: .5; cursor: wait; transform: none; }
+
+.status {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 15px;
+  min-height: 18px;
+}
+
+.status.success { color: var(--green); }
+.status.error { color: #ff8585; }
+
+footer {
+  text-align: center;
+  padding: 35px 15px;
+  color: #687185;
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  header { padding: 0 20px; }
+  main { padding: 40px 14px; }
+  .translator { padding: 14px; }
+  .editors { grid-template-columns: 1fr; }
+  textarea, pre { height: 250px; }
+  .language-bar { flex-wrap: wrap; }
+  .header-right { display: none; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">syn<span>verter</span></div>
+  <div class="header-right">Open-source code translation engine</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">One engine. Multiple languages.</div>
+    <h1>Code in one language.<br><span>Translate into another.</span></h1>
+    <p>Translate your code with Synverter's experimental transpilation engine.</p>
+  </section>
+
+  <section class="translator">
+    <div class="language-bar">
+      <div class="language-group">
+        <label for="sourceLanguage">SOURCE</label>
+        <select id="sourceLanguage">
+          <option value="c">C</option>
+        </select>
+      </div>
+
+      <div class="arrow">→</div>
+
+      <div class="language-group">
+        <label for="targetLanguage">TARGET</label>
+        <select id="targetLanguage">
+          <option value="python">Python</option>
+          <option value="javascript">JavaScript</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="editors">
+      <div class="editor-panel">
+        <div class="editor-heading">
+          <strong>Source code</strong>
+          <span id="sourceLabel">C</span>
+        </div>
+        <textarea id="source" spellcheck="false">int putchar(int);
+
+int main(void) {
+    putchar(72);
+    putchar(69);
+    putchar(76);
+    putchar(76);
+    putchar(79);
+    putchar(10);
+    return 0;
+}</textarea>
+      </div>
+
+      <div class="editor-panel">
+        <div class="editor-heading">
+          <strong>Translated code</strong>
+          <span id="targetLabel">PYTHON</span>
+        </div>
+        <pre id="output">// Your translated code will appear here.</pre>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="secondary" id="clearButton">Clear</button>
+      <button class="primary" id="translateButton">Translate code →</button>
+    </div>
+
+    <div class="status" id="status">Ready to translate.</div>
+  </section>
+</main>
+
+<footer>
+  SYNVERTER · Open-source project · Experimental ELVM backend
+</footer>
+
+<script>
+const source = document.getElementById("source");
+const output = document.getElementById("output");
+const sourceLanguage = document.getElementById("sourceLanguage");
+const targetLanguage = document.getElementById("targetLanguage");
+const translateButton = document.getElementById("translateButton");
+const status = document.getElementById("status");
+
+targetLanguage.addEventListener("change", () => {
+  document.getElementById("targetLabel").textContent =
+    targetLanguage.value.toUpperCase();
+});
+
+sourceLanguage.addEventListener("change", () => {
+  document.getElementById("sourceLabel").textContent =
+    sourceLanguage.value.toUpperCase();
+});
+
+translateButton.addEventListener("click", async () => {
+  if (!source.value.trim()) {
+    status.textContent = "Enter some source code first.";
+    status.className = "status error";
+    return;
+  }
+
+  translateButton.disabled = true;
+  translateButton.textContent = "Translating...";
+  status.textContent = "Translating your code...";
+  status.className = "status";
+  output.textContent = "";
+
+  try {
+    const response = await fetch("/api/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        source: source.value,
+        sourceLanguage: sourceLanguage.value,
+        targetLanguage: targetLanguage.value
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.details || result.error || "Translation failed."
+      );
+    }
+
+    output.textContent = result.code;
+    status.textContent =
+      `Translation successful · ${result.sourceLanguage} → ${result.targetLanguage} · ${result.engine}`;
+    status.className = "status success";
+  } catch (error) {
+    output.textContent = "// Translation failed.";
+    status.textContent = error.message;
+    status.className = "status error";
+  } finally {
+    translateButton.disabled = false;
+    translateButton.textContent = "Translate code →";
+  }
+});
+
+document.getElementById("clearButton").addEventListener("click", () => {
+  source.value = "";
+  output.textContent = "// Your translated code will appear here.";
+  status.textContent = "Editor cleared.";
+  status.className = "status";
+});
+
+source.addEventListener("keydown", event => {
+  if (event.key === "Tab") {
+    event.preventDefault();
+    const start = source.selectionStart;
+    const end = source.selectionEnd;
+    source.setRangeText("    ", start, end, "end");
+  }
+});
+</script>
+</body>
+</html>
